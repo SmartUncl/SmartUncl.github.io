@@ -180,21 +180,22 @@ export function SurveyForm({ surveyKey }: { surveyKey: SurveyKey }) {
           const current = answers[question.id];
           const isMissing = missingQuestionId === question.id;
           return (
-            <fieldset
+            <section
               className={`question-card ${isMissing ? "invalid" : ""}`}
               id={`question-${question.id}`}
               key={question.id}
-              aria-invalid={isMissing}
+              role="group"
+              aria-labelledby={`question-title-${question.id}`}
             >
-              <legend>
+              <div className="question-header">
                 <span className="question-number">{String(index + 1).padStart(2, "0")}</span>
-                <span className="question-title">
+                <h2 className="question-title" id={`question-title-${question.id}`}>
                   {question.label}
                   {question.id === "company" && (
                     <span className="required-mark" aria-hidden="true"> *</span>
                   )}
-                </span>
-              </legend>
+                </h2>
+              </div>
               {question.id === "company" && (
                 <p className="required-note">Обязательное поле</p>
               )}
@@ -211,6 +212,7 @@ export function SurveyForm({ surveyKey }: { surveyKey: SurveyKey }) {
                   placeholder="Введите название"
                   autoComplete="organization"
                   required
+                  aria-invalid={isMissing}
                 />
               ) : (
                 <div className="options-grid">
@@ -225,6 +227,7 @@ export function SurveyForm({ surveyKey }: { surveyKey: SurveyKey }) {
                           name={question.id}
                           value={item.value}
                           checked={checked}
+                          aria-invalid={isMissing}
                           onChange={() =>
                             question.type === "multiple"
                               ? toggleMultiple(question, item.value)
@@ -238,7 +241,7 @@ export function SurveyForm({ surveyKey }: { surveyKey: SurveyKey }) {
                   })}
                 </div>
               )}
-            </fieldset>
+            </section>
           );
         })}
 
